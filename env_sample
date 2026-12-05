@@ -1,0 +1,4 @@
+APP_USER=admin
+APP_PASS=admin123
+SESSION_SECRET=replace-this-with-a-random-string
+PORT=3000

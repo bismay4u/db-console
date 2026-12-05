@@ -2145,19 +2145,25 @@ app.post('/api/system/restart', requireAdmin, (req, res) => {
 });
 
 // --- Page routes ---
+// '/' answers with the app or the login page depending on the session, so the browser must not revalidate it by date:
+// both files usually have the same modification time (a git checkout writes them together), and a 304 would make the
+// browser show its cached login page after signing in.
+function sendPage(res, file) {
+  return res.sendFile(path.join(__dirname, 'public', file), { lastModified: false, etag: false, headers: { 'Cache-Control': 'no-store' } });
+}
 app.get('/', (req, res) => {
   if (req.user) {
-    return res.sendFile(path.join(__dirname, 'public', 'index.html'));
+    return sendPage(res, 'index.html');
   }
   // Signed out: the login page is answered right here, so the address stays whatever the proxy made it.
-  return res.sendFile(path.join(__dirname, 'public', 'login.html'));
+  return sendPage(res, 'login.html');
 });
 
 app.get('/login', (req, res) => {
   if (req.user) {
     return res.redirect(appUrl(req));
   }
-  return res.sendFile(path.join(__dirname, 'public', 'login.html'));
+  return sendPage(res, 'login.html');
 });
 
 // --- Start server ---

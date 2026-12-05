@@ -546,9 +546,12 @@ docker run -d -p 3000:3000 -v dbc-data:/data \
 ```bash
 npm install -g pm2
 cp ecosystem_copy.config.js ecosystem.config.js   # adjust as needed
+cp env_sample .env                                 # optional: APP_PASS, SESSION_SECRET, PORT...
 pm2 start ecosystem.config.js
 pm2 save
 ```
+
+The ecosystem file reads `.env` itself (no dotenv package needed). After editing `.env`, apply it with `pm2 reload ecosystem.config.js --update-env`.
 
 **Cluster mode** (`exec_mode: "cluster"`) works with any number of instances (`instances: 2`, `4`, `'max'`...):
 
