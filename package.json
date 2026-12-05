@@ -9,7 +9,7 @@
     "test:verbose": "TEST_VERBOSE=1 node --test --test-concurrency=1 test/*.test.js"
   },
   "dependencies": {
-    "better-sqlite3": "^11.8.1",
+    "better-sqlite3": "^12.11.1",
     "express": "^4.19.2",
     "express-session": "^1.18.0",
     "mysql2": "^3.11.0",
